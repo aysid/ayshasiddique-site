@@ -268,7 +268,7 @@ button.tile.active h2 .sum, button.tile:hover h2 .sum { color: #444; }
   .tile h2 { font-size: 1.2rem; }
   .tile::after { padding-left: 6px; }
 }
-html, body { overflow-x: hidden; }
+html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky left panel */
 
 /* real thumbnail images */
 .thumb{overflow:hidden}
