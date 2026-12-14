@@ -278,3 +278,6 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky l
 /* space after any project list (climate page) */
 .grid + .label { margin-top: 56px; }
 .grid + .section-note { margin-top: 20px; }
+
+/* email + LinkedIn sit right under the nav, not pinned to the bottom */
+.side-foot { margin-top: 32px !important; }
