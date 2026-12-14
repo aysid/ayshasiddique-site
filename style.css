@@ -269,3 +269,8 @@ button.tile.active h2 .sum, button.tile:hover h2 .sum { color: #444; }
   .tile::after { padding-left: 6px; }
 }
 html, body { overflow-x: hidden; }
+
+/* real thumbnail images */
+.thumb{overflow:hidden}
+.thumb:has(img)::after{content:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
