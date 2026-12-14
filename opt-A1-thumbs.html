@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aysha Siddique: UX researcher</title>
+  <meta name="description" content="Aysha Siddique is a senior UX researcher for 0-to-1 products in generative AI and emerging markets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<style>button.tile{border-right:0!important}
+.grid,.exp-grid{display:block;border-left:0;border-top:2px solid var(--black);max-width:none}
+.tile{aspect-ratio:auto;display:grid;grid-template-columns:48px 1fr auto;align-items:baseline;padding:18px 4px;border-right:0;border-bottom:1px solid var(--black)}
+.tile h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:1.5rem}
+.tile .meta{margin:0;white-space:nowrap}
+.tile::after{content:"+";font-size:1.4rem;font-weight:500;padding-left:16px}
+.tile.active::after{content:"–"}
+.detail{border-left:0;border-right:0}
+</style>
+<style>
+.tile{grid-template-columns:40px 120px 1fr auto;column-gap:18px;align-items:center;padding:14px 4px}
+.thumb{width:120px;height:80px;background:repeating-linear-gradient(45deg,#eee 0 8px,#e2e2e2 8px 16px);display:flex;align-items:center;justify-content:center}
+.thumb::after{content:"image";font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#999}
+.tile:hover .thumb{filter:invert(1)}
+@media (max-width:600px){.tile{grid-template-columns:28px 72px 1fr auto}.thumb{width:72px;height:48px}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- LEFT: black panel, the same on every page -->
+  <aside class="side">
+    <img class="photo" src="images/me.jpg" alt="Aysha Siddique">
+    <h1 class="name"><a href="index.html">Aysha<br>Siddique</a></h1>
+    <p class="title">Product Experience Researcher</p>
+    <nav class="nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Work</a>
+      <a href="mailto:hello@ayshasiddique.com">Contact</a>
+    </nav>
+    <div class="side-foot">
+      <a href="mailto:hello@ayshasiddique.com">hello@ayshasiddique.com</a>
+      <a href="https://www.linkedin.com/in/ayshasiddique/">LinkedIn</a>
+    </div>
+  </aside>
+
+  <!-- RIGHT: changes on each page -->
+  <main class="main">
+    <p class="label" id="about">About</p>
+    <p class="about"><strong>I help teams decide what to build, and what not to, by turning early, messy questions into clear direction.</strong> For 8 years at Google, I was often the first researcher on new teams, when the product was still a question. At <a href="https://nextbillionusers.google/">Next Billion Users</a>, I worked on apps for people new to smartphones. At <a href="https://labs.google/">Google Labs</a>, I helped introduce complex AI tools simply to early generative AI users, through products like NotebookLM and AI Studio.</p>
+    <p class="about">I started in computer science at Carnegie Mellon before moving into human-computer interaction at the University of Michigan, so I'm at home with both people and engineers. Lately I've been learning climate as a <a href="https://www.terra.do/">Terra.do</a> fellow and building small AI experiments along the way. Away from the screen, I've been exploring pen-and-ink art.</p>
+
+    <p class="label" id="work">Selected work</p>
+    <div class="grid">
+      <button class="tile" data-open="portraits">
+        <span class="num">01</span>
+        <span class="thumb"></span>
+        <h2>Portraits<span class="meta">Google Labs · 2024</span></h2>
+      </button>
+      <button class="tile" data-open="notebooklm">
+        <span class="num">02</span>
+        <span class="thumb"></span>
+        <h2>NotebookLM<span class="meta">Google Labs · 2023</span></h2>
+      </button>
+      <button class="tile" data-open="ai-studio">
+        <span class="num">03</span>
+        <span class="thumb"></span>
+        <h2>AI Studio<span class="meta">Google Labs · 2023</span></h2>
+      </button>
+      <button class="tile" data-open="mylink">
+        <span class="num">04</span>
+        <span class="thumb"></span>
+        <h2>MyLink<span class="meta">Next Billion Users · 2022</span></h2>
+      </button>
+      <button class="tile" data-open="files-by-google">
+        <span class="num">05</span>
+        <span class="thumb"></span>
+        <h2>Files by Google<span class="meta">Next Billion Users · 2017–2022</span></h2>
+      </button>
+      <button class="tile" data-open="camera-go">
+        <span class="num">06</span>
+        <span class="thumb"></span>
+        <h2>Camera Go<span class="meta">Next Billion Users · 2020–2022</span></h2>
+      </button>
+    </div>
+
+    <p class="label" id="experiments">Experiments</p>
+    <p class="section-note">Where I learn climate and AI by building small things.</p>
+    <div class="grid exp-grid">
+      <button class="tile" data-open="flood-warning">
+        <span class="num">01</span>
+        <span class="thumb"></span>
+        <h2>Flood early warning<span class="meta">Terra.do capstone · 2026</span></h2>
+      </button>
+      <button class="tile" data-open="experiment-2">
+        <span class="num">02</span>
+        <span class="thumb"></span>
+        <h2>Experiment 2 title<span class="meta">Terra.do · 2026</span></h2>
+      </button>
+    </div>
+    <!-- To add work: copy a tile above (change data-open), then copy a detail panel below with the same id. -->
+  </main>
+
+</div>
+
+<!-- PROJECT DETAILS: one panel per tile. The id must match the tile's data-open. -->
+  <div class="detail" id="flood-warning" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Terra.do capstone · 2026</p>
+    <h1>Flood early warning</h1>
+    <p class="lead">DRAFT: Where flood early warning breaks down in India, from gaps in rain-gauge data to warnings that don't reach or make sense to people in a crisis.</p>
+    <h3>What I did</h3>
+    <p>DRAFT: one or two sentences, including where you used AI.</p>
+    <h3>What I found</h3>
+    <p>DRAFT: two or three takeaways.</p>
+  </div>
+
+  <div class="detail" id="experiment-2" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Terra.do · 2026</p>
+    <h1>Experiment 2 title</h1>
+    <p class="lead">One sentence about the question you explored.</p>
+  </div>
+
+  <div class="detail" id="portraits" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Google Labs · 2024</p>
+    <h1>Portraits</h1>
+    <p class="lead">AI characters you can talk to, based on real experts. Research helped steer the product through several shifts in direction.</p>
+    <h3>My role</h3>
+    <p>Research lead from the start of the project.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/technology/google-labs/portraits/">Portraits launch (Google blog)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="notebooklm" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Google Labs · 2023</p>
+    <h1>NotebookLM</h1>
+    <p class="lead">An AI notebook grounded in the sources you choose. Early research moved the team from a writing tool toward a tool for making sense of information.</p>
+    <h3>My role</h3>
+    <p>First UX researcher on the team. Set up the research program, from concept through the Google I/O 2023 prototype.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/technology/ai/developing-notebooklm/">The inside story of NotebookLM (Google blog)</a></li>
+      <li><a href="https://www.theverge.com/2023/5/10/23718707/google-io-2023-project-tailwind-personal-ai-notebook">Project Tailwind at Google I/O 2023 (The Verge)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="ai-studio" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Google Labs · 2023</p>
+    <h1>AI Studio</h1>
+    <p class="lead">A tool for developers to prototype with generative AI models, launched as MakerSuite. Research shaped onboarding changes within six weeks.</p>
+    <h3>My role</h3>
+    <p>UX researcher on early onboarding.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://developers.googleblog.com/2023/03/announcing-palm-api-and-makersuite.html">MakerSuite launch (Google Developers blog)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="mylink" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Next Billion Users · 2022</p>
+    <h1>MyLink</h1>
+    <p class="lead">A tool to help micro-entrepreneurs in Nigeria sell online and earn customer trust. Research took it from Figma designs to a working product tested in a two-month pilot with about 1,000 merchants.</p>
+    <h3>My role</h3>
+    <p>Lead UX researcher. Ran iterative research before the pilot, led the Lagos pilot research, and wrote the pilot report.</p>
+    <h3>Note</h3>
+    <p>MyLink never launched publicly.</p>
+  </div>
+
+  <div class="detail" id="files-by-google" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Next Billion Users · 2017–2022</p>
+    <h1>Files by Google</h1>
+    <p class="lead">A storage and file app for people on low-memory phones. Research reframed the problem around clutter and shaped the product over four years.</p>
+    <h3>My role</h3>
+    <p>Sole UX researcher from early concept.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/technology/next-billion-users/ready-set-files-go/">Files Go launch (Google blog)</a></li>
+      <li><a href="https://blog.google/technology/next-billion-users/files-by-google/">Files by Google rebrand (Google blog)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="camera-go" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Next Billion Users · 2020–2022</p>
+    <h1>Camera Go</h1>
+    <p class="lead">A camera app built for entry-level Android phones. Research focused on storage, missed moments and helping people learn the app.</p>
+    <h3>My role</h3>
+    <p>UX research lead.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/products/android/android-go-camera-go/">Camera Go announcement (Google blog)</a></li>
+    </ul>
+  </div>
+
+<script>
+  // Click a tile: show its details in a full-width panel under that tile's row.
+  var tiles = Array.from(document.querySelectorAll(".tile"));
+  var openId = null;
+
+  function closeAll() {
+    document.querySelectorAll(".detail").forEach(function (d) { d.hidden = true; });
+    tiles.forEach(function (t) { t.classList.remove("active"); });
+    openId = null;
+  }
+
+  function open(id) {
+    if (openId === id) { closeAll(); return; }   // clicking the same tile again closes it
+    closeAll();
+    var tile = tiles.find(function (t) { return t.dataset.open === id; });
+    var grid = tile.parentElement;                 // the grid this tile sits in
+    var rowTiles = Array.from(grid.querySelectorAll(".tile"));
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    var i = rowTiles.indexOf(tile);
+    var lastInRow = rowTiles[Math.min(rowTiles.length - 1, Math.floor(i / cols) * cols + cols - 1)];
+    var detail = document.getElementById(id);
+    lastInRow.after(detail);                       // put the panel right after that row
+    detail.hidden = false;
+    tile.classList.add("active");
+    openId = id;
+    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  document.querySelectorAll("[data-open]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      if (btn.tagName === "A") { e.preventDefault(); }
+      open(btn.dataset.open);
+    });
+  });
+  document.querySelectorAll(".detail .close").forEach(function (b) {
+    b.addEventListener("click", closeAll);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+</script>
+</body>
+</html>
