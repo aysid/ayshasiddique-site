@@ -230,3 +230,42 @@ button.tile:hover, button.tile:focus-visible { background: var(--black); color: 
 .about { font-size: 1.02rem; line-height: 1.65; max-width: none; }
 .about strong { font-size: 1.15rem; }
 .about + .about { margin-top: -36px; }
+
+
+/* ===== Dec 14: project list with thumbnails + one-line descriptions ===== */
+button.tile{border-right:0!important}
+.grid,.exp-grid{display:block;border-left:0;border-top:2px solid var(--black);max-width:none}
+.tile{aspect-ratio:auto;display:grid;grid-template-columns:48px 1fr auto;align-items:baseline;padding:18px 4px;border-right:0;border-bottom:1px solid var(--black)}
+.tile h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:1.5rem}
+.tile .meta{margin:0;white-space:nowrap}
+.tile::after{content:"+";font-size:1.4rem;font-weight:500;padding-left:16px}
+.tile.active::after{content:"–"}
+.detail{border-left:0;border-right:0}
+
+
+.tile{grid-template-columns:40px 120px 1fr auto;column-gap:18px;align-items:center;padding:14px 4px}
+.thumb{width:120px;height:80px;background:repeating-linear-gradient(45deg,#eee 0 8px,#e2e2e2 8px 16px);display:flex;align-items:center;justify-content:center}
+.thumb::after{content:"image";font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#999}
+.tile:hover .thumb{filter:invert(1)}
+@media (max-width:600px){.tile{grid-template-columns:28px 72px 1fr auto}.thumb{width:72px;height:48px}}
+h2{display:grid!important;grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;align-items:baseline}
+.tile h2 .sum{grid-column:1 / -1;font-family:var(--body);font-weight:400;font-size:.95rem;letter-spacing:0;color:#444;line-height:1.4}
+.tile.active h2 .sum{color:#ddd}
+
+/* no numbers: thumbnail | title+description | + */
+.tile{grid-template-columns:120px 1fr auto}
+@media (max-width:600px){.tile{grid-template-columns:72px 1fr auto}}
+/* open row: light grey instead of black */
+button.tile.active, button.tile:hover { background: #f1f1f1; color: var(--black); }
+button.tile.active .meta, button.tile:hover .meta { color: var(--grey); }
+button.tile.active h2 .sum, button.tile:hover h2 .sum { color: #444; }
+.tile:hover .thumb { filter: none; }
+/* phones: stack meta under the title, no overflow */
+@media (max-width: 600px) {
+  .tile h2 { grid-template-columns: 1fr !important; }
+  .tile .meta { white-space: normal; }
+  .title { letter-spacing: 0.08em; font-size: 0.8rem; }
+  .tile h2 { font-size: 1.2rem; }
+  .tile::after { padding-left: 6px; }
+}
+html, body { overflow-x: hidden; }
