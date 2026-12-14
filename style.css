@@ -297,3 +297,10 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky l
   .side { justify-content: center; gap: 22px; }
   .side-foot { position: absolute; bottom: 36px; left: 0; right: 0; margin: 0 !important; }
 }
+
+/* Dec 14: one-page home (climate now + past work) */
+.tagline{text-align:center;color:#bdbdbd;font-size:.95rem;line-height:1.5;margin:0}
+.name{text-transform:none !important;letter-spacing:-0.02em !important;line-height:1 !important;font-size:clamp(2.2rem,3.6vw,3.2rem) !important}
+.sublabel{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#666;margin:36px 0 12px}
+#climate{margin-top:8px}
+.help{margin-bottom:0}
