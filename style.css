@@ -1,0 +1,243 @@
+/* ===== Aysha Siddique: bold black & white =====
+   Two colors only. Change them here and the whole site updates. */
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --grey: #6b6b6b;      /* quiet text */
+  --display: "Bricolage Grotesque", "Arial Black", sans-serif;  /* big headings */
+  --body: "Figtree", system-ui, -apple-system, sans-serif;      /* body text */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--white); color: var(--black);
+  font-family: var(--body); font-size: 17px; line-height: 1.55;
+}
+a { color: inherit; }
+
+/* ---- Left/right split ---- */
+.layout { display: grid; grid-template-columns: 42% 1fr; min-height: 100vh; }
+
+/* LEFT: black panel */
+.side {
+  position: sticky; top: 0; height: 100vh;
+  background: var(--black); color: var(--white);
+  padding: 48px 48px 40px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.name {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  line-height: 0.9; letter-spacing: -0.035em;
+  margin: 0; text-transform: uppercase;
+}
+.name a { text-decoration: none; }
+.role {
+  font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 0; border-top: 2px solid var(--white); padding-top: 14px;
+}
+.intro { font-size: 1.15rem; margin: 0; max-width: 34ch; }
+.breadth { margin: 0; color: #bdbdbd; font-size: 0.98rem; max-width: 38ch; }
+.side-foot {
+  margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 22px;
+  font-size: 0.95rem; font-weight: 500;
+}
+.side-foot a { text-underline-offset: 4px; }
+
+/* RIGHT: white, grid of work */
+.main { padding: 48px; }
+.label {
+  font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 0 0 18px; font-weight: 500;
+}
+.grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--black); border-left: 2px solid var(--black);
+}
+.tile {
+  aspect-ratio: 1 / 1;
+  border-right: 2px solid var(--black); border-bottom: 2px solid var(--black);
+  padding: 22px; text-decoration: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background .15s ease, color .15s ease;
+}
+.tile:hover { background: var(--black); color: var(--white); }
+.tile .num { font-size: 0.85rem; font-weight: 500; }
+.tile h2 {
+  font-family: var(--display); font-weight: 800; margin: 0;
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem); line-height: 1.02; letter-spacing: -0.02em;
+}
+.tile .meta { font-size: 0.85rem; color: var(--grey); margin-top: 8px; display: block; font-weight: 400; font-family: var(--body); letter-spacing: 0; }
+.tile:hover .meta { color: #bdbdbd; }
+
+/* ---- Work detail pages ---- */
+.page h1 {
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.95; margin: 0 0 24px;
+}
+.page .lead { font-size: 1.25rem; max-width: 40ch; }
+.page h3 {
+  font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 36px 0 8px; border-top: 2px solid var(--black); padding-top: 12px;
+}
+.page p, .page li { max-width: 60ch; }
+.back { display: inline-block; margin-bottom: 36px; font-weight: 500; text-underline-offset: 4px; }
+.page a { text-underline-offset: 3px; }
+
+/* ---- Phones: stack the panels ---- */
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; padding: 32px 24px; }
+  .side-foot { margin-top: 4px; }
+  .main { padding: 28px 24px 56px; }
+  .name { font-size: clamp(3rem, 15vw, 4.6rem); }
+}
+@media (max-width: 480px) {
+  .tile { padding: 16px; }
+  .tile h2 { font-size: 1.3rem; }
+}
+
+/* Photo above the name. To use a real photo: put it in images/ as me.jpg,
+   then in each page swap the <div class="photo">...</div> for
+   <img class="photo" src="images/me.jpg" alt="Aysha Siddique">  */
+.photo {
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 2px solid var(--white); background: #1f1f1f;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; color: #9a9a9a;
+  object-fit: cover; flex-shrink: 0;
+}
+@media (max-width: 860px) { .photo { width: 96px; height: 96px; } }
+
+/* ---- Experience: a horizontal timeline above the work grid ---- */
+.experience {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--black); margin: 0 0 48px;
+}
+.exp { position: relative; padding: 18px 16px 0 0; }
+.exp::before {            /* the dot sitting on the timeline */
+  content: ""; position: absolute; top: -7px; left: 0;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--black);
+}
+.exp.edu::before { background: var(--white); border: 2px solid var(--black); width: 8px; height: 8px; }
+.exp .years { font-size: 0.8rem; letter-spacing: 0.08em; font-weight: 500; }
+.exp .org { font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; margin: 6px 0 4px; letter-spacing: -0.01em; }
+.exp .what { font-size: 0.88rem; margin: 0; }
+.exp .detail { font-size: 0.82rem; color: var(--grey); margin: 4px 0 0; }
+@media (max-width: 1100px) {
+  .experience { grid-template-columns: repeat(2, 1fr); row-gap: 28px; border-top: 0; }
+  .exp { border-top: 2px solid var(--black); }
+}
+
+/* Experience: vertical list (overrides the horizontal timeline above) */
+.experience { display: block; border-top: 2px solid var(--black); margin: 0 0 48px; }
+.exp {
+  display: grid; grid-template-columns: 130px 1fr; column-gap: 20px;
+  padding: 14px 0; border-top: 0; border-bottom: 1px solid #d6d6d6;
+}
+.exp::before, .exp.edu::before { display: none; }
+.exp .years { grid-row: 1 / span 3; padding-top: 3px; }
+.exp .org { margin: 0 0 2px; }
+@media (max-width: 1100px) { .experience { border-top: 2px solid var(--black); } .exp { border-top: 0; } }
+@media (max-width: 480px) { .exp { grid-template-columns: 1fr; } .exp .years { grid-row: auto; } }
+.breadth a { color: var(--white); text-underline-offset: 3px; }
+.breadth { line-height: 1.6; }
+.about { font-size: 1.2rem; line-height: 1.6; margin: 0 0 48px; max-width: 46ch; }
+.about a { text-underline-offset: 3px; }
+
+/* Dec 10: bigger photo, smaller name, both centered */
+.photo { width: 180px; height: 180px; align-self: center; }
+.name { font-size: clamp(2.6rem, 5.6vw, 5rem); text-align: center; }
+@media (max-width: 860px) { .photo { width: 140px; height: 140px; } .name { font-size: clamp(2.6rem, 12vw, 4rem); } }
+
+/* Navigation under the name */
+.nav {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px;
+  border-top: 2px solid var(--white); border-bottom: 2px solid var(--white);
+  padding: 14px 0;
+}
+.nav a {
+  text-decoration: none; font-weight: 500; font-size: 0.9rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border-bottom: 2px solid transparent; padding-bottom: 2px;
+}
+.nav a:hover { border-bottom-color: var(--white); }
+.side-foot { justify-content: center; }
+.about strong { font-weight: 500; display: block; margin-bottom: 10px; font-size: 1.3rem; }
+html { scroll-behavior: smooth; }
+
+/* Title under the name + vertical nav */
+.title {
+  margin: -8px 0 0; text-align: center;
+  font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; color: #cfcfcf;
+}
+.nav {
+  flex-direction: column; align-items: center; gap: 12px;
+  border: 0; padding: 8px 0 0;
+}
+.nav a { font-size: 1rem; }
+@media (max-width: 860px) { .nav { flex-direction: row; justify-content: center; gap: 10px 24px; } }
+
+/* Dec 14: thinner left panel */
+.layout { grid-template-columns: 34% 1fr; }
+.side { padding: 48px 36px 40px; }
+.name { font-size: clamp(2.4rem, 4.8vw, 4.4rem); }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+/* ===== Tiles are buttons that open project details ===== */
+button.tile {
+  font: inherit; color: inherit; background: var(--white); text-align: left;
+  border: 0; border-right: 2px solid var(--black); border-bottom: 2px solid var(--black);
+  cursor: pointer; width: 100%;
+}
+button.tile:hover, button.tile:focus-visible { background: var(--black); color: var(--white); outline: none; }
+
+/* The details box */
+dialog.project {
+  width: min(640px, 92vw); max-height: 86vh; overflow: auto;
+  border: 2px solid var(--black); border-radius: 0; padding: 40px 40px 32px;
+  color: var(--black); background: var(--white);
+}
+dialog.project::backdrop { background: rgba(10,10,10,.55); }
+dialog.project h1 {
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, 3rem); line-height: 0.95; margin: 0 0 18px;
+}
+dialog.project .lead { font-size: 1.15rem; }
+dialog.project h3 {
+  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 26px 0 6px; border-top: 2px solid var(--black); padding-top: 10px;
+}
+dialog.project a { text-underline-offset: 3px; }
+dialog.project .close {
+  position: absolute; top: 12px; right: 16px; border: 0; background: none;
+  font-size: 2rem; line-height: 1; cursor: pointer; color: var(--black);
+}
+@media (max-width: 480px) { dialog.project { padding: 32px 22px 24px; } }
+
+/* ===== Option: details open in a panel under the row ===== */
+.detail {
+  grid-column: 1 / -1; position: relative;
+  border-right: 2px solid var(--black); border-bottom: 2px solid var(--black);
+  background: var(--black); color: var(--white);
+  padding: 32px 36px 28px;
+}
+.detail[hidden] { display: none; }
+.detail h1 {
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; margin: 0 0 14px;
+}
+.detail .label { color: #bdbdbd; }
+.detail .lead { font-size: 1.1rem; max-width: 60ch; }
+.detail h3 {
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 22px 0 6px; border-top: 1px solid #555; padding-top: 10px;
+}
+.detail a { color: var(--white); text-underline-offset: 3px; }
+.detail .close {
+  position: absolute; top: 14px; right: 18px; border: 0; background: none;
+  font-size: 2rem; line-height: 1; cursor: pointer; color: var(--white);
+}
+.tile.active { background: var(--black); color: var(--white); }
+.tile.active .meta { color: #bdbdbd; }
