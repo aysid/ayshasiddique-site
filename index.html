@@ -66,13 +66,13 @@
         <h2>Camera Go<span class="meta">Next Billion Users · 2020–2022</span></h2>
       </button>
     </div>
-    <!-- To add work: copy a tile above (change data-open), then copy a <dialog> below with the same id. -->
+    <!-- To add work: copy a tile above (change data-open), then copy a detail panel below with the same id. -->
   </main>
 
 </div>
 
-<!-- PROJECT DETAILS: one <dialog> per tile. The id must match the tile's data-open. -->
-  <dialog class="project" id="climate">
+<!-- PROJECT DETAILS: one panel per tile. The id must match the tile's data-open. -->
+  <div class="detail" id="climate" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Terra.do fellowship · 2026</p>
     <h1>Climate projects</h1>
@@ -83,9 +83,9 @@
     <p><strong>Project 1 title.</strong> One or two sentences about it. <!-- Add a link to the project if it lives somewhere else. --></p>
     <h3>Project 2</h3>
     <p><strong>Project 2 title.</strong> One or two sentences about it.</p>
-  </dialog>
+  </div>
 
-  <dialog class="project" id="portraits">
+  <div class="detail" id="portraits" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Google Labs · 2024</p>
     <h1>Portraits</h1>
@@ -96,9 +96,9 @@
     <ul>
       <li><a href="https://blog.google/technology/google-labs/portraits/">Portraits launch (Google blog)</a></li>
     </ul>
-  </dialog>
+  </div>
 
-  <dialog class="project" id="notebooklm">
+  <div class="detail" id="notebooklm" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Google Labs · 2023</p>
     <h1>NotebookLM</h1>
@@ -110,9 +110,9 @@
       <li><a href="https://blog.google/technology/ai/developing-notebooklm/">The inside story of NotebookLM (Google blog)</a></li>
       <li><a href="https://www.theverge.com/2023/5/10/23718707/google-io-2023-project-tailwind-personal-ai-notebook">Project Tailwind at Google I/O 2023 (The Verge)</a></li>
     </ul>
-  </dialog>
+  </div>
 
-  <dialog class="project" id="ai-studio">
+  <div class="detail" id="ai-studio" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Google Labs · 2023</p>
     <h1>AI Studio</h1>
@@ -123,9 +123,9 @@
     <ul>
       <li><a href="https://developers.googleblog.com/2023/03/announcing-palm-api-and-makersuite.html">MakerSuite launch (Google Developers blog)</a></li>
     </ul>
-  </dialog>
+  </div>
 
-  <dialog class="project" id="mylink">
+  <div class="detail" id="mylink" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Next Billion Users · 2022</p>
     <h1>MyLink</h1>
@@ -134,9 +134,9 @@
     <p>Lead UX researcher. Ran iterative research before the pilot, led the Lagos pilot research, and wrote the pilot report.</p>
     <h3>Note</h3>
     <p>MyLink never launched publicly.</p>
-  </dialog>
+  </div>
 
-  <dialog class="project" id="files-by-google">
+  <div class="detail" id="files-by-google" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Next Billion Users · 2017–2022</p>
     <h1>Files by Google</h1>
@@ -148,9 +148,9 @@
       <li><a href="https://blog.google/technology/next-billion-users/ready-set-files-go/">Files Go launch (Google blog)</a></li>
       <li><a href="https://blog.google/technology/next-billion-users/files-by-google/">Files by Google rebrand (Google blog)</a></li>
     </ul>
-  </dialog>
+  </div>
 
-  <dialog class="project" id="camera-go">
+  <div class="detail" id="camera-go" hidden>
     <button class="close" aria-label="Close">×</button>
     <p class="label">Next Billion Users · 2020–2022</p>
     <h1>Camera Go</h1>
@@ -161,20 +161,45 @@
     <ul>
       <li><a href="https://blog.google/products/android/android-go-camera-go/">Camera Go announcement (Google blog)</a></li>
     </ul>
-  </dialog>
+  </div>
 
 <script>
-  // Open a project's details when its tile is clicked
+  // Click a tile: show its details in a full-width panel under that tile's row.
+  var grid = document.querySelector(".grid");
+  var tiles = Array.from(grid.querySelectorAll(".tile"));
+  var openId = null;
+
+  function closeAll() {
+    document.querySelectorAll(".detail").forEach(function (d) { d.hidden = true; });
+    tiles.forEach(function (t) { t.classList.remove("active"); });
+    openId = null;
+  }
+
+  function open(id) {
+    if (openId === id) { closeAll(); return; }   // clicking the same tile again closes it
+    closeAll();
+    var tile = tiles.find(function (t) { return t.dataset.open === id; });
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    var i = tiles.indexOf(tile);
+    var lastInRow = tiles[Math.min(tiles.length - 1, Math.floor(i / cols) * cols + cols - 1)];
+    var detail = document.getElementById(id);
+    lastInRow.after(detail);                       // put the panel right after that row
+    detail.hidden = false;
+    tile.classList.add("active");
+    openId = id;
+    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
   document.querySelectorAll("[data-open]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.getElementById(btn.dataset.open).showModal();
+    btn.addEventListener("click", function (e) {
+      if (btn.tagName === "A") { e.preventDefault(); }
+      open(btn.dataset.open);
     });
   });
-  // Close with the × button or by clicking outside the box (Esc also works)
-  document.querySelectorAll("dialog.project").forEach(function (d) {
-    d.querySelector(".close").addEventListener("click", function () { d.close(); });
-    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  document.querySelectorAll(".detail .close").forEach(function (b) {
+    b.addEventListener("click", closeAll);
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 </script>
 </body>
 </html>

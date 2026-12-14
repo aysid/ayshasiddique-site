@@ -193,30 +193,7 @@ button.tile {
 }
 button.tile:hover, button.tile:focus-visible { background: var(--black); color: var(--white); outline: none; }
 
-/* The details box */
-dialog.project {
-  width: min(640px, 92vw); max-height: 86vh; overflow: auto;
-  border: 2px solid var(--black); border-radius: 0; padding: 40px 40px 32px;
-  color: var(--black); background: var(--white);
-}
-dialog.project::backdrop { background: rgba(10,10,10,.55); }
-dialog.project h1 {
-  font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
-  font-size: clamp(2rem, 4vw, 3rem); line-height: 0.95; margin: 0 0 18px;
-}
-dialog.project .lead { font-size: 1.15rem; }
-dialog.project h3 {
-  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
-  margin: 26px 0 6px; border-top: 2px solid var(--black); padding-top: 10px;
-}
-dialog.project a { text-underline-offset: 3px; }
-dialog.project .close {
-  position: absolute; top: 12px; right: 16px; border: 0; background: none;
-  font-size: 2rem; line-height: 1; cursor: pointer; color: var(--black);
-}
-@media (max-width: 480px) { dialog.project { padding: 32px 22px 24px; } }
-
-/* ===== Option: details open in a panel under the row ===== */
+/* ===== Project details: a panel that opens under the clicked tile's row ===== */
 .detail {
   grid-column: 1 / -1; position: relative;
   border-right: 2px solid var(--black); border-bottom: 2px solid var(--black);
