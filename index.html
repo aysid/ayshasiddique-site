@@ -21,7 +21,7 @@
     <nav class="nav">
       <a href="index.html#about">About</a>
       <a href="index.html#work">Work</a>
-      <a href="#work" data-open="climate">Climate</a>
+      <a href="#experiments">Experiments</a>
       <a href="mailto:hello@ayshasiddique.com">Contact</a>
     </nav>
     <div class="side-foot">
@@ -37,33 +37,42 @@
 
     <p class="label" id="work">Selected work</p>
     <div class="grid">
-      <button class="tile" data-open="climate">
-        <span class="num">01</span>
-        <h2>Climate projects<span class="meta">Terra.do fellowship · 2026</span></h2>
-      </button>
       <button class="tile" data-open="portraits">
-        <span class="num">02</span>
+        <span class="num">01</span>
         <h2>Portraits<span class="meta">Google Labs · 2024</span></h2>
       </button>
       <button class="tile" data-open="notebooklm">
-        <span class="num">03</span>
+        <span class="num">02</span>
         <h2>NotebookLM<span class="meta">Google Labs · 2023</span></h2>
       </button>
       <button class="tile" data-open="ai-studio">
-        <span class="num">04</span>
+        <span class="num">03</span>
         <h2>AI Studio<span class="meta">Google Labs · 2023</span></h2>
       </button>
       <button class="tile" data-open="mylink">
-        <span class="num">05</span>
+        <span class="num">04</span>
         <h2>MyLink<span class="meta">Next Billion Users · 2022</span></h2>
       </button>
       <button class="tile" data-open="files-by-google">
-        <span class="num">06</span>
+        <span class="num">05</span>
         <h2>Files by Google<span class="meta">Next Billion Users · 2017–2022</span></h2>
       </button>
       <button class="tile" data-open="camera-go">
-        <span class="num">07</span>
+        <span class="num">06</span>
         <h2>Camera Go<span class="meta">Next Billion Users · 2020–2022</span></h2>
+      </button>
+    </div>
+
+    <p class="label" id="experiments">Experiments</p>
+    <p class="section-note">Where I learn climate and AI by building small things.</p>
+    <div class="grid exp-grid">
+      <button class="tile" data-open="flood-warning">
+        <span class="num">01</span>
+        <h2>Flood early warning<span class="meta">Terra.do capstone · 2026</span></h2>
+      </button>
+      <button class="tile" data-open="experiment-2">
+        <span class="num">02</span>
+        <h2>Experiment 2 title<span class="meta">Terra.do · 2026</span></h2>
       </button>
     </div>
     <!-- To add work: copy a tile above (change data-open), then copy a detail panel below with the same id. -->
@@ -72,17 +81,22 @@
 </div>
 
 <!-- PROJECT DETAILS: one panel per tile. The id must match the tile's data-open. -->
-  <div class="detail" id="climate" hidden>
+  <div class="detail" id="flood-warning" hidden>
     <button class="close" aria-label="Close">×</button>
-    <p class="label">Terra.do fellowship · 2026</p>
-    <h1>Climate projects</h1>
-    <p class="lead">Two projects from my Terra.do Learning for Action climate fellowship.</p>
-    <h3>My role</h3>
-    <p>Fellow.</p>
-    <h3>Project 1</h3>
-    <p><strong>Project 1 title.</strong> One or two sentences about it. <!-- Add a link to the project if it lives somewhere else. --></p>
-    <h3>Project 2</h3>
-    <p><strong>Project 2 title.</strong> One or two sentences about it.</p>
+    <p class="label">Terra.do capstone · 2026</p>
+    <h1>Flood early warning</h1>
+    <p class="lead">DRAFT: Where flood early warning breaks down in India, from gaps in rain-gauge data to warnings that don't reach or make sense to people in a crisis.</p>
+    <h3>What I did</h3>
+    <p>DRAFT: one or two sentences, including where you used AI.</p>
+    <h3>What I found</h3>
+    <p>DRAFT: two or three takeaways.</p>
+  </div>
+
+  <div class="detail" id="experiment-2" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Terra.do · 2026</p>
+    <h1>Experiment 2 title</h1>
+    <p class="lead">One sentence about the question you explored.</p>
   </div>
 
   <div class="detail" id="portraits" hidden>
@@ -165,8 +179,7 @@
 
 <script>
   // Click a tile: show its details in a full-width panel under that tile's row.
-  var grid = document.querySelector(".grid");
-  var tiles = Array.from(grid.querySelectorAll(".tile"));
+  var tiles = Array.from(document.querySelectorAll(".tile"));
   var openId = null;
 
   function closeAll() {
@@ -179,9 +192,11 @@
     if (openId === id) { closeAll(); return; }   // clicking the same tile again closes it
     closeAll();
     var tile = tiles.find(function (t) { return t.dataset.open === id; });
+    var grid = tile.parentElement;                 // the grid this tile sits in
+    var rowTiles = Array.from(grid.querySelectorAll(".tile"));
     var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-    var i = tiles.indexOf(tile);
-    var lastInRow = tiles[Math.min(tiles.length - 1, Math.floor(i / cols) * cols + cols - 1)];
+    var i = rowTiles.indexOf(tile);
+    var lastInRow = rowTiles[Math.min(rowTiles.length - 1, Math.floor(i / cols) * cols + cols - 1)];
     var detail = document.getElementById(id);
     lastInRow.after(detail);                       // put the panel right after that row
     detail.hidden = false;

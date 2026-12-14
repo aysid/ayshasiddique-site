@@ -218,3 +218,9 @@ button.tile:hover, button.tile:focus-visible { background: var(--black); color: 
 }
 .tile.active { background: var(--black); color: var(--white); }
 .tile.active .meta { color: #bdbdbd; }
+
+/* Experiments section */
+.section-note { margin: -8px 0 18px; color: var(--grey); font-size: 0.95rem; }
+#experiments { margin-top: 56px; }
+.exp-grid { grid-template-columns: repeat(2, 1fr); max-width: calc(66.67% + 1px); }
+@media (max-width: 1100px) { .exp-grid { max-width: none; } }
