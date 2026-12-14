@@ -286,3 +286,14 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky l
 .help { list-style: none; padding: 0; margin: 0 0 56px; border-top: 1px solid var(--black); }
 .help li { padding: 18px 0; border-bottom: 1px solid #ddd; font-size: 1.02rem; line-height: 1.6; }
 .help strong { display: block; font-weight: 500; font-size: 1.08rem; margin-bottom: 4px; }
+
+/* Dec 14: left panel option C - centered block, nav in one row, contacts at the bottom */
+.nav { flex-direction: row !important; justify-content: center; gap: 0 !important;
+  border-top: 1px solid #444 !important; border-bottom: 1px solid #444 !important;
+  padding: 14px 0 !important; width: 100%; }
+.nav a { padding: 0 16px; font-size: .85rem; }
+.nav a + a { border-left: 1px solid #444; }
+@media (min-width: 861px) {
+  .side { justify-content: center; gap: 22px; }
+  .side-foot { position: absolute; bottom: 36px; left: 0; right: 0; margin: 0 !important; }
+}
