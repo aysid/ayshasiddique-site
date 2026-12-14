@@ -309,3 +309,13 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky l
 .nav a { padding: 0 11px !important; font-size: .78rem !important; letter-spacing: .1em !important; white-space: nowrap; }
 @media (max-width: 400px) { .nav a { padding: 0 8px !important; font-size: .72rem !important; } }
 @media (min-width: 861px) and (max-width: 1200px) { .nav a { padding: 0 7px !important; font-size: .7rem !important; letter-spacing: .06em !important; } }
+
+/* Dec 14: section headings = light grey bars; sub-headings bold; offers in 3 columns */
+.main > #about, .main > #climate, .main > #work{background:#eeeeee;color:#0a0a0a;padding:12px 16px;font-size:.85rem;letter-spacing:.18em;margin:72px 0 20px}
+.main > #about{margin-top:0}
+.section-note{font-size:1.02rem;color:#333;margin:0 0 8px}
+.sublabel{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-transform:none;color:#0a0a0a;margin:40px 0 14px}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;border-top:0}
+.help li{border-bottom:0;border-top:2px solid #0a0a0a;padding-top:14px;font-size:.95rem}
+.help strong{font-weight:500;font-size:1rem}
+@media (max-width:860px){.help{grid-template-columns:1fr}}
