@@ -170,7 +170,7 @@
   </div>
 
 <script>
-  // Click a tile: show its details in a full-width panel under that tile's row.
+  // Click a tile: show its details in a panel right under it.
   var tiles = Array.from(document.querySelectorAll(".tile"));
   var openId = null;
 
@@ -184,13 +184,8 @@
     if (openId === id) { closeAll(); return; }   // clicking the same tile again closes it
     closeAll();
     var tile = tiles.find(function (t) { return t.dataset.open === id; });
-    var grid = tile.parentElement;                 // the grid this tile sits in
-    var rowTiles = Array.from(grid.querySelectorAll(".tile"));
-    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-    var i = rowTiles.indexOf(tile);
-    var lastInRow = rowTiles[Math.min(rowTiles.length - 1, Math.floor(i / cols) * cols + cols - 1)];
     var detail = document.getElementById(id);
-    lastInRow.after(detail);                       // put the panel right after that row
+    tile.after(detail);                            // put the panel right under the clicked project
     detail.hidden = false;
     tile.classList.add("active");
     openId = id;
