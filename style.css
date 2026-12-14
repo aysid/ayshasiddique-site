@@ -224,3 +224,4 @@ button.tile:hover, button.tile:focus-visible { background: var(--black); color: 
 #experiments { margin-top: 56px; }
 .exp-grid { grid-template-columns: repeat(2, 1fr); max-width: calc(66.67% + 1px); }
 @media (max-width: 1100px) { .exp-grid { max-width: none; } }
+.about + .about { margin-top: -32px; }
