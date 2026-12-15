@@ -323,3 +323,6 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky l
 /* Dec 15: everything a notch smaller */
 html { font-size: 14.5px; }
 body { font-size: 15.5px; }
+
+/* Dec 15: narrower left panel */
+@media (min-width: 861px) { .layout { grid-template-columns: 29% 1fr; } }
