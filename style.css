@@ -319,3 +319,7 @@ html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks the sticky l
 .help li{border-bottom:0;border-top:2px solid #0a0a0a;padding-top:14px;font-size:.95rem}
 .help strong{font-weight:500;font-size:1rem}
 @media (max-width:860px){.help{grid-template-columns:1fr}}
+
+/* Dec 15: everything a notch smaller */
+html { font-size: 14.5px; }
+body { font-size: 15.5px; }
