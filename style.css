@@ -338,3 +338,10 @@ body { font-size: 15.5px; }
   .nav a { padding: 0 8px !important; font-size: .7rem !important; letter-spacing: .07em !important; }
   .side-foot { font-size: .85rem; gap: 8px 16px; }
 }
+
+/* Dec 15: vertical nav in the slim panel */
+@media (min-width: 861px) {
+  .nav { flex-direction: column !important; align-items: center; gap: 12px !important; padding: 18px 0 !important; }
+  .nav a { padding: 0 !important; font-size: .8rem !important; letter-spacing: .14em !important; }
+  .nav a + a { border-left: 0 !important; }
+}
