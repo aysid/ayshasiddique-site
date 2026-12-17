@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aysha Siddique: UX Researcher</title>
+  <meta name="description" content="Aysha Siddique: product experience researcher with 8 years at Google, now bringing research to climate adaptation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- LEFT: black panel, the same on every page -->
+  <aside class="side">
+    <img class="photo" src="images/me.jpg" alt="Aysha Siddique">
+    <h1 class="name"><a href="index.html">Aysha<br>Siddique</a></h1>
+    <p class="title">Product Experience Researcher</p>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#climate">Climate</a>
+      <a href="#work">Past work</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+    <div class="side-foot">
+      <a href="mailto:aysha.siddique@gmail.com">aysha.siddique@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ayshasiddique/">LinkedIn</a>
+    </div>
+  </aside>
+
+  <!-- RIGHT: changes on each page -->
+  <main class="main">
+    <p class="label" id="about">About</p>
+    <p class="about"><strong>Hi, I'm Aysha. I help teams turn early, messy questions into clear decisions about what to build and what not to.</strong> For 8 years at Google, I was often the first researcher on new teams, when the product was still a question. At <a href="https://nextbillionusers.google/">Next Billion Users</a>, I worked on apps for people new to smartphones in India, Indonesia, Brazil and Nigeria. At <a href="https://labs.google/">Google Labs</a>, I helped shape how early users first met generative AI, through the first versions of NotebookLM and AI Studio.</p>
+    <p class="about">I started out writing code, so I can bridge what users need and what engineers can build. Lately I've been learning climate as a <a href="https://www.terra.do/">Terra.do</a> fellow and building small AI experiments along the way. Away from the screen, I've been exploring pen-and-ink art.</p>
+
+        <p class="label" id="climate">What I'm working on now</p>
+    <p class="section-note">I'm moving my research practice into climate. I work with two kinds of teams: NGOs, cities and funders working on adaptation, and early-stage climate tech startups figuring out what to build. The people I've spent years learning from, on low-cost phones and patchy connections, are often the same people climate solutions most need to reach.</p>
+    <p class="sublabel">How I can help</p>
+    <ul class="help">
+      <li><strong>Research with climate-affected communities.</strong> Field research and co-design with people for whom climate risk is part of daily life, like families in flood-prone areas, small farmers and informal workers, so adaptation programs fit how they actually live.</li>
+      <li><strong>Product discovery for climate tech.</strong> Helping early-stage teams decide what to build first, and what not to: who the customer really is, which problem is urgent enough to pay for, and what a first version needs to prove.</li>
+      <li><strong>Adoption and usability.</strong> Finding out why people do or don't take up a warning, tool or service, and testing alerts, dashboards and data tools until people can understand them and act.</li>
+    </ul>
+    <p class="sublabel">Climate projects · Terra.do fellowship</p>
+    <div class="grid exp-grid">
+      <button class="tile" data-open="flood-data-gaps">
+        <span class="thumb"><img src="images/thumbs/early-warning.jpg" alt="Illustration of four dominoes, the last one falling"></span>
+        <h2>Early warning blind spots<span class="meta">Terra.do capstone</span><span class="sum">A data story on where early warning systems break down, from missing weather sensors to alerts that never reach people.</span></h2>
+      </button>
+      <button class="tile" data-open="last-mile-warnings">
+        <span class="thumb"></span>
+        <h2>Last-mile warning delivery<span class="meta">Terra.do</span><span class="sum">Whether flood warnings reach people in time and make sense in a crisis, prototyped with Claude.</span></h2>
+      </button>
+    </div>
+
+    <p class="label" id="work">Past work · UX research at Google</p>
+    <div class="grid">
+      <button class="tile" data-open="notebooklm">
+        <span class="thumb"></span>
+        <h2>NotebookLM<span class="meta">Google Labs</span><span class="sum">An AI notebook grounded in the sources you choose.</span></h2>
+      </button>
+      <button class="tile" data-open="portraits">
+        <span class="thumb"><img src="images/thumbs/portraits.jpg" alt="Portraits experiment showing an AI coach portrait"></span>
+        <h2>Portraits<span class="meta">Google Labs</span><span class="sum">AI characters you can talk to, based on real experts.</span></h2>
+      </button>
+      <button class="tile" data-open="ai-studio">
+        <span class="thumb"></span>
+        <h2>AI Studio<span class="meta">Google Labs</span><span class="sum">A tool for developers to prototype with generative AI models, launched as MakerSuite.</span></h2>
+      </button>
+      <button class="tile" data-open="small-business">
+        <span class="thumb"></span>
+        <h2>Informal economies: from field research to a 1,000-person beta<span class="meta">Next Billion Users</span><span class="sum">Six months of foundational research on informal workers, then a two-month beta with 1,000+ small business owners in Nigeria.</span></h2>
+      </button>
+      <button class="tile" data-open="phone-utilities">
+        <span class="thumb"></span>
+        <h2>Phone essentials for new smartphone users<span class="meta">Next Billion Users</span><span class="sum">Files by Google and Camera Go, two Android apps built for low-cost phones that both became default Android apps.</span></h2>
+      </button>
+    </div>
+
+    
+    <!-- To add work: copy a tile above (change data-open), then copy a detail panel below with the same id. -->
+  </main>
+
+</div>
+
+<!-- PROJECT DETAILS: one panel per tile. The id must match the tile's data-open. -->
+  <div class="detail" id="flood-data-gaps" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Terra.do capstone · 2026</p>
+    <h1>Early warning blind spots</h1>
+    <p>An early warning system works like four dominoes: detect the hazard, share the data, deliver the alert, and protect people. If one falls, the rest fall with it. I traced where each one breaks around the world, and who pays the price.</p>
+    <h3>What I did</h3>
+    <p>I pulled together open datasets on weather stations, rain gauges, weather balloons, radars, tide gauges and river gauges (NOAA, PSMSL, GRDC, WMO, ITU, UNDRR) and turned them into an interactive data story, built with Google AI Studio.</p>
+    <h3>What I found</h3>
+    <ul>
+      <li>Africa is home to about 19% of the world's people but has under 1% of live rain gauges.</li>
+      <li>Across networks, 58% to 90% of stations ever installed no longer report live data. Many are still standing, but their modems went quiet or their data is kept behind borders and paywalls.</li>
+      <li>Almost everyone lives within mobile signal range, yet only about 1 in 5 countries can push location-based alerts straight to phones.</li>
+      <li>Countries with weak early warning coverage see nearly six times higher disaster death rates.</li>
+    </ul>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://aysid.github.io/ews-data-gaps/">Early Warning Blind Spots (interactive data story)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="last-mile-warnings" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Terra.do · 2026</p>
+    <h1>Last-mile warning delivery</h1>
+    <h3>What I did</h3>
+    <p>DRAFT: one or two sentences, including what you built with Claude.</p>
+    <h3>What I found</h3>
+    <p>DRAFT: two or three takeaways.</p>
+  </div>
+
+  <div class="detail" id="portraits" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Google Labs · 2024</p>
+    <h1>Portraits</h1>
+    <h3>My role</h3>
+    <p>Research lead from the start of the project.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/technology/google-labs/portraits/">Portraits launch (Google blog)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="notebooklm" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Google Labs · 2023</p>
+    <h1>NotebookLM</h1>
+    <h3>My role</h3>
+    <p>First UX researcher on the team. Set up the research program, from concept through the Google I/O 2023 prototype.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/technology/ai/developing-notebooklm/">The inside story of NotebookLM (Google blog)</a></li>
+      <li><a href="https://www.theverge.com/2023/5/10/23718707/google-io-2023-project-tailwind-personal-ai-notebook">Project Tailwind at Google I/O 2023 (The Verge)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="ai-studio" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Google Labs · 2023</p>
+    <h1>AI Studio</h1>
+    <h3>My role</h3>
+    <p>UX researcher on early onboarding.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://developers.googleblog.com/2023/03/announcing-palm-api-and-makersuite.html">MakerSuite launch (Google Developers blog)</a></li>
+    </ul>
+  </div>
+
+  <div class="detail" id="small-business" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Next Billion Users · 2021–2022</p>
+    <h1>Informal economies: from field research to a 1,000-person beta</h1>
+    <h3>Next Billion Workers</h3>
+    <p>A six-month exploratory project on the future of work. I focused in on informal workers, who were largely left out of how work was being studied and designed for, and who faced growing risk.</p>
+    <h3>A beta for small business owners</h3>
+    <p>I then carried that research into a tool for small business owners in Nigeria trying to grow their businesses. As lead UX researcher, I ran iterative research and a two-month, 1,000-merchant beta with diary studies and in-person follow-ups, and wrote the pilot report. The findings reshaped the roadmap and made clear where the product was, and wasn't, viable. It did not launch publicly.</p>
+  </div>
+
+  <div class="detail" id="phone-utilities" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <p class="label">Next Billion Users · 2016–2022</p>
+    <h1>Phone essentials for new smartphone users</h1>
+    <h3>My role</h3>
+    <p>Sole UX researcher on Files by Google from early concept through growth, and research lead on Camera Go.</p>
+    <h3>What changed</h3>
+    <p>Research showed storage, not sharing, was the core need for Files, which grew to 400M+ monthly users by 2022. For Camera Go, research shaped its three product pillars and cut a confusing feature before launch. Both became default Android apps.</p>
+    <h3>Read more</h3>
+    <ul>
+      <li><a href="https://blog.google/technology/next-billion-users/ready-set-files-go/">Files Go launch (Google blog)</a></li>
+      <li><a href="https://blog.google/technology/next-billion-users/files-by-google/">Files by Google rebrand (Google blog)</a></li>
+      <li><a href="https://blog.google/products/android/android-go-camera-go/">Camera Go announcement (Google blog)</a></li>
+    </ul>
+  </div>
+
+<script>
+  // Click a tile: show its details in a panel right under it.
+  var tiles = Array.from(document.querySelectorAll(".tile"));
+  var openId = null;
+
+  function closeAll() {
+    document.querySelectorAll(".detail").forEach(function (d) { d.hidden = true; });
+    tiles.forEach(function (t) { t.classList.remove("active"); });
+    openId = null;
+  }
+
+  function open(id) {
+    if (openId === id) { closeAll(); return; }   // clicking the same tile again closes it
+    closeAll();
+    var tile = tiles.find(function (t) { return t.dataset.open === id; });
+    var detail = document.getElementById(id);
+    tile.after(detail);                            // put the panel right under the clicked project
+    detail.hidden = false;
+    tile.classList.add("active");
+    openId = id;
+    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  document.querySelectorAll("[data-open]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      if (btn.tagName === "A") { e.preventDefault(); }
+      open(btn.dataset.open);
+    });
+  });
+  document.querySelectorAll(".detail .close").forEach(function (b) {
+    b.addEventListener("click", closeAll);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+</script>
+</body>
+</html>
