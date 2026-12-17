@@ -44,9 +44,12 @@ ul.plain li:nth-child(2){border-color:#1f6f5c}ul.plain li:nth-child(3){border-co
 .right .proj a{grid-template-columns:150px 1fr}
 .right .note{color:#555;margin:10px 0 14px}
 .ask{margin-top:8px}
-@media(max-width:860px){.split{grid-template-columns:1fr}.left{position:static}}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:48px}.left{position:static}
+body{padding:20px}header{flex-direction:column;gap:10px}header nav{display:flex;flex-wrap:wrap;gap:6px 16px}header nav a{margin:0}
+.right,.split>*{min-width:0}.right .proj a{grid-template-columns:96px 1fr}.right .proj h3{font-size:1.2rem}
+td:first-child{width:48px}td:last-child{display:none}.ask{grid-template-columns:1fr;gap:16px;padding:28px}}
 </style></head><body>
-<header><span class="d">Aysha Siddique</span><nav><a href="#help">How I can help</a><a href="#climate">Climate</a><a href="#industry">Industry</a><a href="#academic">Academic</a><a href="../resume.pdf">Resume</a></nav></header>
+<header><span class="d">Aysha Siddique</span><nav><a href="#help">How I can help</a><a href="#climate">Climate</a><a href="#industry">Industry</a><a href="#academic">Academic</a><a href="../resume.pdf" target="_blank" rel="noopener">Resume</a></nav></header>
 <div class="split">
 <aside class="left">
 <div class="lede">
@@ -62,9 +65,9 @@ ul.plain li:nth-child(2){border-color:#1f6f5c}ul.plain li:nth-child(3){border-co
 <div class="right">
 <section id="help"><h2>How I can help</h2>
 <ul class="plain">
-<li><b>Product discovery for climate tech</b>Who the customer is, which problem is urgent, and what to build first.</li>
-<li><b>Adoption and usability</b>Why people do or don't act on a warning, tool or service, and how to make it clearer.</li>
-<li><b>Research with climate-affected communities</b>Field research and co-design, so adaptation programs fit how people actually live.</li></ul></section>
+<li><b>Product discovery</b>Who the customer is, which problem is urgent, and what to build first.</li>
+<li><b>Adoption and usability</b>Why people do or don't use a product, tool or service, and how to make it clearer.</li>
+<li><b>Research with diverse communities</b>Field research and co-design, so products and programs fit how people actually live.</li></ul></section>
 <section id="climate"><h2>Climate work</h2>
 <div class="proj">
 <a href="#"><img src="../images/thumbs/early-warning.jpg"><h3 class="d">Early warning blind spots →</h3><p>A data story on where early warning systems break down, from missing weather sensors to alerts that never reach people. Built with Google AI Studio.</p></a>
